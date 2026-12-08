@@ -73,4 +73,4 @@ POST	/api/payments/create-order	Validates input, computes server-side total, ini
 POST	/api/payments/verify-upi-utr	Verifies UPI UTR reference and issues digital E-Pass
 POST	/api/payments/authorize-sandbox	Generates signed sandbox authorization payload
 POST	/api/payments/verify	Verifies HMAC-SHA256 payment signature and issues E-Pass
-GET	/api/passes/lookup?email=	Retrieves issued E-Passes associated with an email
+GET	/api/passes/lookup?email=	Retrieves issued E-Passes
