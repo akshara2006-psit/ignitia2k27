@@ -1,0 +1,22 @@
+services:
+  ignitia-web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ignitia-psit-web
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - PAYMENT_GATEWAY_PROVIDER=${PAYMENT_GATEWAY_PROVIDER:-razorpay_sandbox}
+      - PAYMENT_KEY_ID=${PAYMENT_KEY_ID:-}
+      - PAYMENT_KEY_SECRET=${PAYMENT_KEY_SECRET:-}
+      - APP_URL=${APP_URL:-http://localhost:3000}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s

@@ -1,0 +1,17 @@
+{
+  "name": "ignitia-psit-web",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node --check server.js && node --check public/js/app.js && node --check src/data/catalog.js",
+    "clean": "rm -rf dist",
+    "lint": "node --check server.js && node --check public/js/app.js && node --check src/data/catalog.js"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "express": "^4.21.2"
+  }
+}

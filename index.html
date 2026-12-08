@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IGNITIA — PSIT Annual Techno-Cultural Fest</title>
+    <meta
+      name="description"
+      content="Official spatial web experience, interactive 3D stage, event registration, and payment gateway checkout for IGNITIA at PSIT."
+    />
+    <meta property="og:title" content="IGNITIA — PSIT Annual Techno-Cultural Fest" />
+    <meta
+      property="og:description"
+      content="Official spatial web experience, interactive 3D stage, event registration, and payment gateway checkout for IGNITIA at PSIT."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <!-- Top Bar: 3-zone header (Wordmark — Nav Links — Primary CTA) -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="#showcase" id="brandLink" class="brand">IGNITIA</a>
+        <nav class="nav-links">
+          <a href="#showcase" id="navShowcase">Showcase</a>
+          <button type="button" id="navStageToggle" class="nav-btn">3D Stage</button>
+          <a href="#events">Events</a>
+          <a href="#schedule">Schedule</a>
+          <a href="#passesHeading">Passes</a>
+        </nav>
+        <button type="button" id="headerPassBtn" class="btn-primary">Get Passes</button>
+      </div>
+    </header>
+
+    <!-- Hero: Pure CSS 3D Gyroscope Backdrop + Spatial 3D Fanned Card Coverflow -->
+    <section id="showcase" class="hero">
+      <!-- Pure CSS 3D Interactive Stage -->
+      <div id="stage3d" class="stage-3d" aria-hidden="true">
+        <div class="stage-grid"></div>
+        <div id="gyroAssembly" class="gyro-assembly">
+          <div class="gyro-ring ring-outer"></div>
+          <div class="gyro-ring ring-mid"></div>
+          <div class="gyro-ring ring-inner"></div>
+          <div class="gyro-core"></div>
+        </div>
+      </div>
+
+      <!-- 3D Stage Controls Dock (visible in 3D Stage mode) -->
+      <div id="stageDockWrap" class="stage-dock-wrap hidden">
+        <button type="button" id="toggleDockBtn" class="dock-toggle">Hide Controls</button>
+        <div id="stageDock" class="stage-dock">
+          <label class="dock-control">
+            <span>Explode</span>
+            <input type="range" id="explodeSlider" min="0" max="1" step="0.05" value="0" />
+          </label>
+          <div class="dock-finishes">
+            <button type="button" class="finish-btn active" data-color="#f59e0b">Solar Amber</button>
+            <button type="button" class="finish-btn" data-color="#38bdf8">Electric Cobalt</button>
+            <button type="button" class="finish-btn" data-color="#eab308">Obsidian Gold</button>
+          </div>
+          <button type="button" id="exitStageBtn" class="btn-light">Back to Cards</button>
+        </div>
+      </div>
+
+      <!-- Spatial Fanned Glass Coverflow Overlay -->
+      <div id="showcaseOverlay" class="showcase-overlay">
+        <div class="hero-heading">
+          <p class="hero-kicker">PSIT Kanpur · Annual Techno-Cultural Fest</p>
+          <h1>Spatial Campus Experience</h1>
+        </div>
+
+        <!-- Left Floating Glass Rail -->
+        <aside class="left-rail" aria-label="Quick actions">
+          <button type="button" id="railSaveBtn" class="rail-btn" title="Save Active Arena">
+            <span id="railHeart">♡</span>
+            <span id="railCount" class="rail-badge">2</span>
+          </button>
+          <button type="button" id="railWalletBtn" class="rail-btn" title="My Passes Wallet">
+            <span>Pass</span>
+          </button>
+        </aside>
+
+        <!-- 3D Perspective Card Arc -->
+        <div id="coverflowTrack" class="coverflow-track"></div>
+
+        <!-- Bottom Capsule Dock -->
+        <div class="capsule-wrap">
+          <div class="capsule-dock">
+            <button type="button" id="prevCardBtn" class="circle-btn" aria-label="Previous arena">‹</button>
+            <button type="button" id="capsuleInfoBtn" class="capsule-info">
+              <img id="capsuleThumb" src="" alt="" class="capsule-thumb" />
+              <div class="capsule-text">
+                <strong id="capsuleTitle">Pro-Nite Arena</strong>
+                <span id="capsuleSub">Main Amphitheatre</span>
+              </div>
+            </button>
+            <button type="button" id="capsuleSaveBtn" class="circle-btn" aria-label="Save arena">♡</button>
+            <button type="button" id="nextCardBtn" class="circle-btn" aria-label="Next arena">›</button>
+            <button type="button" id="enterStageBtn" class="btn-primary btn-pill">3D Stage</button>
+          </div>
+          <div id="coverflowDots" class="coverflow-dots"></div>
+        </div>
+      </div>
+    </section>
+
+    <main class="container">
+      <!-- 01. Events Directory -->
+      <section id="events" class="section">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">01. Competitions &amp; Pro-Nites</p>
+            <h2>Explore IGNITIA Events</h2>
+          </div>
+          <div class="filter-bar">
+            <div id="categoryTabs" class="tabs">
+              <button type="button" class="tab active" data-cat="All">All</button>
+              <button type="button" class="tab" data-cat="Technical">Technical</button>
+              <button type="button" class="tab" data-cat="Cultural">Cultural</button>
+              <button type="button" class="tab" data-cat="Gaming">Gaming</button>
+              <button type="button" class="tab" data-cat="Pro-Nites">Pro-Nites</button>
+            </div>
+            <input type="search" id="eventSearch" class="search-input" placeholder="Search events..." />
+          </div>
+        </div>
+        <div id="eventsGrid" class="events-grid"></div>
+      </section>
+
+      <!-- 02 & 03. Schedule + Official Passes -->
+      <section id="schedule" class="section split-section">
+        <div>
+          <div class="section-head compact">
+            <h2>02. Schedule</h2>
+            <div id="dayTabs" class="tabs">
+              <button type="button" class="tab active" data-day="Day 1">Day 1</button>
+              <button type="button" class="tab" data-day="Day 2">Day 2</button>
+              <button type="button" class="tab" data-day="Day 3">Day 3</button>
+            </div>
+          </div>
+          <div id="scheduleList" class="schedule-list"></div>
+        </div>
+
+        <div>
+          <div class="section-head compact">
+            <h2 id="passesHeading">03. Fest Passes</h2>
+            <button type="button" id="openWalletBtn" class="btn-outline">
+              Wallet (<span id="walletCount">0</span>)
+            </button>
+          </div>
+          <div id="passesGrid" class="passes-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <span>IGNITIA · PSIT Kanpur · Annual Techno-Cultural Fest</span>
+        <div class="footer-links">
+          <a href="#events">Events</a>
+          <a href="#schedule">Schedule</a>
+          <button type="button" id="footerWalletBtn" class="link-btn">My Passes</button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Event Detail Modal -->
+    <div id="detailModal" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <button type="button" id="closeDetailBtn" class="modal-close" aria-label="Close">×</button>
+        <p id="detailMeta" class="section-kicker"></p>
+        <h2 id="detailTitle"></h2>
+        <p id="detailDesc" class="body-text"></p>
+        <p id="detailVenue" class="meta-line"></p>
+        <div class="modal-footer">
+          <strong id="detailFee" class="price-text"></strong>
+          <button type="button" id="detailBookBtn" class="btn-primary">Register &amp; Pay</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Payment Checkout Modal -->
+    <div id="checkoutModal" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-card wide">
+        <div class="modal-top">
+          <div>
+            <h2 id="checkoutTitle">Book IGNITIA Pass</h2>
+            <p class="meta-line">PSIT Kanpur · HMAC-SHA256 Verified</p>
+          </div>
+          <button type="button" id="closeCheckoutBtn" class="modal-close" aria-label="Close">×</button>
+        </div>
+
+        <div id="checkoutError" class="alert-error hidden"></div>
+
+        <!-- Step 1: Pass & Attendee Form -->
+        <form id="checkoutForm" class="checkout-step">
+          <div id="modalPassGrid" class="modal-pass-grid"></div>
+          <div class="form-grid">
+            <input type="text" id="inputName" required placeholder="Full Name" />
+            <input type="email" id="inputEmail" required placeholder="Email for E-Pass" />
+            <input type="text" id="inputCollege" required value="PSIT Kanpur" placeholder="College" />
+            <select id="inputYear">
+              <option value="1st Year">1st Year</option>
+              <option value="2nd Year" selected>2nd Year</option>
+              <option value="3rd Year">3rd Year</option>
+              <option value="4th Year">4th Year</option>
+            </select>
+            <input type="tel" id="inputPhone" required placeholder="10-digit Phone" />
+            <select id="inputQty">
+              <option value="1">1 Pass</option>
+              <option value="2">2 Passes</option>
+              <option value="3">3 Passes</option>
+              <option value="4">4 Passes</option>
+              <option value="5">5 Passes</option>
+            </select>
+          </div>
+          <p id="checkoutEventNote" class="meta-line hidden"></p>
+          <div class="modal-footer">
+            <strong id="checkoutTotal" class="price-text">Total: ₹1199</strong>
+            <button type="submit" id="createOrderBtn" class="btn-primary">Proceed to Pay</button>
+          </div>
+        </form>
+
+        <!-- Step 2: Payment Gateway -->
+        <div id="gatewayStep" class="checkout-step hidden">
+          <div class="order-summary">
+            <div>
+              <span id="orderIdLabel" class="mono-muted"></span>
+              <strong id="orderTitleLabel"></strong>
+            </div>
+            <strong id="orderAmountLabel" class="price-amber"></strong>
+          </div>
+          <div class="pay-methods">
+            <button type="button" class="pay-method active" data-method="upi">UPI / QR</button>
+            <button type="button" class="pay-method" data-method="card">Card</button>
+            <button type="button" class="pay-method" data-method="netbanking">NetBanking</button>
+          </div>
+          <button type="button" id="payNowBtn" class="btn-primary full-width">Pay &amp; Issue E-Pass</button>
+        </div>
+
+        <!-- Step 3: Confirmed E-Pass -->
+        <div id="confirmedStep" class="checkout-step hidden">
+          <div class="alert-success">Payment verified · Digital E-Pass saved to your Wallet</div>
+          <div class="ticket-box">
+            <div>
+              <span id="ticketCode" class="mono-amber"></span>
+              <h3 id="ticketPassTitle"></h3>
+              <p id="ticketAttendee" class="meta-line"></p>
+            </div>
+            <div id="ticketQrWrap" class="qr-box"></div>
+          </div>
+          <div class="action-row end">
+            <button type="button" id="downloadSvgBtn" class="btn-outline">Download SVG Pass</button>
+            <button type="button" id="doneCheckoutBtn" class="btn-primary">Done</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- My Passes Wallet Modal -->
+    <div id="walletModal" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <div class="modal-top">
+          <h2>My Passes (<span id="walletModalCount">0</span>)</h2>
+          <button type="button" id="closeWalletBtn" class="modal-close" aria-label="Close">×</button>
+        </div>
+        <form id="walletLookupForm" class="lookup-form">
+          <input type="email" id="lookupEmailInput" required placeholder="Sync passes by email..." />
+          <button type="submit" class="btn-outline">Sync</button>
+        </form>
+        <p id="walletStatusMsg" class="meta-line"></p>
+        <div id="walletList" class="wallet-list"></div>
+      </div>
+    </div>
+
+    <script type="module" src="/js/app.js"></script>
+  </body>
+</html>
+
