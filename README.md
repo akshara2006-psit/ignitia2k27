@@ -1,9 +1,6 @@
 # IGNITIA — PSIT Kanpur Annual Techno-Cultural Fest
 
-![Node.js](https://shields.io)
-![Express.js](https://shields.io)
-![Docker](https://shields.io)
-![Vanilla JS](https://shields.io)
+
 
 Official web application for **IGNITIA**, the annual techno-cultural festival of **PSIT Kanpur**. Built with HTML5, CSS3, Vanilla JavaScript, Node.js, Express.js, and Docker, featuring an interactive 3D showcase, event catalog, 3-day schedule, multi-mode payment gateway checkout, and QR-verified digital E-Passes.
 
